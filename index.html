@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THNK.CO — Building Around Real Problems in Africa</title>
+  <meta name="description" content="THNK.CO is a professional African innovation platform featuring the African Problem Bank — an evidence-led discovery platform for startup founders.">
+  <meta name="theme-color" content="#000000">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="THNK.CO — African Problem Bank">
+  <meta property="og:description" content="Discover evidence-backed problems across Africa, understand affected communities, and validate opportunities.">
+  <meta property="og:type" content="website">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#" class="brand-logo">
+        THNK.CO <span></span>
+      </a>
+
+      <ul class="desktop-nav">
+        <li><a href="#work" class="nav-link" data-target="work">Work</a></li>
+        <li><a href="#services" class="nav-link" data-target="services">Services</a></li>
+        <li><a href="#problemBank" class="nav-link active" data-target="problemBank">Problem Bank</a></li>
+        <li><a href="#about" class="nav-link" data-target="about">About</a></li>
+        <li><a href="#community" class="nav-link" data-target="community">Community</a></li>
+        <li><a href="#careers" class="nav-link" data-target="careers">Careers</a></li>
+        <li><a href="#contact" class="nav-link" data-target="contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="btn btn-secondary btn-sm" onclick="openSavedModal()">
+          SAVED <span class="badge-counter" id="savedCounter">0</span>
+        </button>
+        <a href="#problemBank" class="btn btn-primary btn-sm">EXPLORE PROBLEM BANK</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer">
+    <div class="mobile-drawer-header">
+      <a href="#" class="brand-logo">THNK.CO <span></span></a>
+      <button style="background:none; border:none; color:#ffffff; font-size:2rem; cursor:pointer;" id="mobileNavClose">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="#problemBank" onclick="document.getElementById('mobileNavDrawer').classList.remove('active')">Problem Bank</a></li>
+      <li><a href="#work" onclick="document.getElementById('mobileNavDrawer').classList.remove('active')">Work</a></li>
+      <li><a href="#services" onclick="document.getElementById('mobileNavDrawer').classList.remove('active')">Services</a></li>
+      <li><a href="#about" onclick="document.getElementById('mobileNavDrawer').classList.remove('active')">About</a></li>
+      <li><a href="#community" onclick="document.getElementById('mobileNavDrawer').classList.remove('active')">Community</a></li>
+      <li><a href="#careers" onclick="document.getElementById('mobileNavDrawer').classList.remove('active')">Careers</a></li>
+      <li><a href="#contact" onclick="document.getElementById('mobileNavDrawer').classList.remove('active')">Contact</a></li>
+    </ul>
+    <div style="color: var(--text-muted-dark); font-size: 0.85rem;">
+      © THNK.CO — African Innovation & Product Platform
+    </div>
+  </div>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section class="hero-section" id="hero">
+      <div class="shape-float-square"></div>
+      <div class="shape-float-circle"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">AFRICAN INNOVATION PLATFORM</span>
+          <h1 class="display-title">BUILD AROUND REAL PROBLEMS.</h1>
+          <p class="hero-subtitle">
+            Discover evidence-backed problems across Africa, understand the people affected, and find opportunities worth validating.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#problemBank" class="btn btn-primary">
+              EXPLORE PROBLEM BANK <span class="btn-icon-arrow">→</span>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              START A PROJECT
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-canvas-container">
+          <canvas id="heroCanvas"></canvas>
+          <div class="canvas-overlay-tag">
+            ● INTERACTIVE PROBLEM NETWORK NODE GRAPH
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Typography Statement Section -->
+    <section class="statement-section">
+      <div class="container statement-box">
+        <div class="statement-idea">DON'T START WITH AN IDEA.</div>
+        <div class="statement-problem">START WITH A PROBLEM WORTH SOLVING.</div>
+        <div class="statement-sub">EVIDENCE FIRST. SOLUTIONS SECOND.</div>
+      </div>
+    </section>
+
+    <!-- 3. African Problem Bank Core Section -->
+    <section class="section-padding pb-section" id="problemBank">
+      <div class="container">
+        
+        <div class="pb-header">
+          <div class="pb-header-top">
+            <div>
+              <span class="eyebrow">CORE PRODUCT EXPERIENCE</span>
+              <h2 class="h1-title">AFRICAN PROBLEM BANK</h2>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="openSuggestModal()">
+              + SUGGEST A PROBLEM
+            </button>
+          </div>
+          <p style="color: var(--text-secondary-dark); font-size: 1.15rem; max-width: 650px;">
+            Discover real problems across Africa and explore the evidence behind them before deciding to validate or build.
+          </p>
+        </div>
+
+        <!-- Search & Filter Suite -->
+        <div class="search-filter-wrapper">
+          <div class="search-input-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search problems, categories, locations or keywords...">
+          </div>
+
+          <div class="filter-controls">
+            <div class="filter-categories">
+              <button class="filter-chip active" data-category="ALL">ALL CATEGORIES</button>
+              <button class="filter-chip" data-category="AGRICULTURE">AGRICULTURE</button>
+              <button class="filter-chip" data-category="HEALTH">HEALTH</button>
+              <button class="filter-chip" data-category="FINTECH">FINTECH</button>
+              <button class="filter-chip" data-category="ENERGY">ENERGY</button>
+              <button class="filter-chip" data-category="WATER">WATER</button>
+            </div>
+
+            <div class="filter-select-group">
+              <select class="select-control" id="locationFilterSelect">
+                <option value="ALL">ALL LOCATIONS</option>
+                <option value="ZIMBABWE">ZIMBABWE</option>
+                <option value="NIGERIA">NIGERIA</option>
+                <option value="KENYA">KENYA</option>
+                <option value="GHANA">GHANA</option>
+              </select>
+
+              <select class="select-control" id="sortSelect">
+                <option value="NEWEST">SORT: NEWEST</option>
+                <option value="MOST_EVIDENCE">SORT: EVIDENCE COUNT</option>
+                <option value="A_Z">SORT: A – Z</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Problem Cards Dynamic Grid -->
+        <div class="grid-3" id="problemGrid">
+          <!-- Populated dynamically via script.js -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 4. How THNK Works Process -->
+    <section class="section-padding process-section thin-border-top">
+      <div class="container">
+        <span class="eyebrow">THE THNK PROCESS</span>
+        <h2 class="h1-title" style="margin-bottom: 1rem;">FROM UNCERTAINTY TO ACTION</h2>
+        <p style="color: var(--text-secondary-dark); margin-bottom: 3.5rem; max-width: 600px;">
+          RESEARCH → VERIFY → DOCUMENT → CATEGORIZE → PUBLISH → DISCOVER → SAVE → CHOOSE → BUILD
+        </p>
+
+        <div class="grid-4">
+          <div class="process-step-card">
+            <div class="step-num">01</div>
+            <h3 class="step-title">Research</h3>
+            <p class="step-desc">Identify problems through field interviews, observation, datasets, and ground reports.</p>
+          </div>
+          <div class="process-step-card">
+            <div class="step-num">02</div>
+            <h3 class="step-title">Verify</h3>
+            <p class="step-desc">Review evidence trails to establish confidence rating and rule out false metrics.</p>
+          </div>
+          <div class="process-step-card">
+            <div class="step-num">03</div>
+            <h3 class="step-title">Document</h3>
+            <p class="step-desc">Structure the problem, affected populations, existing solution gaps, and root causes.</p>
+          </div>
+          <div class="process-step-card">
+            <div class="step-num">04</div>
+            <h3 class="step-title">Discover & Build</h3>
+            <p class="step-desc">Enable founders to compare opportunities, choose a problem, and begin field validation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Impact & Evidence Section -->
+    <section class="section-padding evidence-section" id="evidence">
+      <div class="container">
+        <span class="eyebrow">TRUST & EVIDENCE SYSTEM</span>
+        <h2 class="h1-title" style="margin-bottom: 1rem;">REAL PROBLEMS. REAL PEOPLE. REAL EVIDENCE.</h2>
+        <p style="color: var(--text-secondary-dark); max-width: 650px; margin-bottom: 3rem;">
+          THNK makes the evidence behind every problem visible. We show uncertainty explicitly rather than creating false statistics.
+        </p>
+
+        <div class="grid-3">
+          <div class="impact-metric-item">
+            <span class="impact-val">100%</span>
+            <span class="impact-lbl">Verifiable Evidence Records</span>
+          </div>
+          <div class="impact-metric-item">
+            <span class="impact-val">Zero</span>
+            <span class="impact-lbl">Fake Precision Statistics</span>
+          </div>
+          <div class="impact-metric-item">
+            <span class="impact-val">High</span>
+            <span class="impact-lbl">Validation Confidence Threshold</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Work & Case Studies -->
+    <section class="section-padding" id="work">
+      <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3.5rem;">
+          <div>
+            <span class="eyebrow">EDITORIAL PORTFOLIO</span>
+            <h2 class="h1-title">SELECTED CASE STUDIES</h2>
+          </div>
+          <a href="#contact" class="btn btn-secondary btn-sm">VIEW ALL WORK</a>
+        </div>
+
+        <div class="grid-2">
+          <div class="editorial-card">
+            <div class="editorial-img-box">
+              <img src="file:///C:/Users/Uncommon Student/.gemini/antigravity/brain/a350dc8e-bc5d-4d5c-bacb-81677377872e/agri_tech_thnk_1787840260256.jpg" alt="African Agriculture Technology Case Study">
+            </div>
+            <div class="editorial-content">
+              <span class="eyebrow">AGRICULTURE & TECH</span>
+              <h3 class="h2-title" style="margin-bottom: 0.75rem;">Smallholder Solar Yield Platform</h3>
+              <p style="color: var(--text-secondary-dark); margin-bottom: 1.5rem;">
+                Designing pay-as-you-go solar asset financing for dry-spell mitigation in Zimbabwe.
+              </p>
+              <button class="btn btn-secondary btn-sm" onclick="openProblemModal('PB-0001')">VIEW CASE STUDY →</button>
+            </div>
+          </div>
+
+          <div class="editorial-card">
+            <div class="editorial-img-box" style="background: #1a1a1a; display: flex; align-items: center; justify-content: center;">
+              <div style="font-size: 4rem; color: #333333; font-weight: 700;">HEALTH-TECH</div>
+            </div>
+            <div class="editorial-content">
+              <span class="eyebrow">HEALTHCARE & LOGISTICS</span>
+              <h3 class="h2-title" style="margin-bottom: 0.75rem;">Last-Mile Cold Chain Telemetry</h3>
+              <p style="color: var(--text-secondary-dark); margin-bottom: 1.5rem;">
+                IoT thermal tracking hardware & solar refrigeration monitoring across 120 rural clinics.
+              </p>
+              <button class="btn btn-secondary btn-sm" onclick="openProblemModal('PB-0018')">VIEW CASE STUDY →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Services Section -->
+    <section class="section-padding thin-border-top" id="services" style="background-color: #070707;">
+      <div class="container">
+        <span class="eyebrow">CAPABILITIES</span>
+        <h2 class="h1-title" style="margin-bottom: 3.5rem;">SERVICES & PRODUCT STUDIO</h2>
+
+        <div class="grid-3">
+          <div class="problem-card">
+            <div>
+              <h3 class="card-title">Product Strategy</h3>
+              <p class="card-summary">Moving from evidence-led problem definition to product architecture and validation roadmaps.</p>
+            </div>
+          </div>
+          <div class="problem-card">
+            <div>
+              <h3 class="card-title">Research & Field Validation</h3>
+              <p class="card-summary">On-the-ground user interviews, survey design, community observation, and market gap analysis.</p>
+            </div>
+          </div>
+          <div class="problem-card">
+            <div>
+              <h3 class="card-title">UX/UI & Systems Design</h3>
+              <p class="card-summary">High-contrast, accessible, editorial digital product design systems optimized for African web environments.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. About Section -->
+    <section class="section-padding thin-border-top" id="about">
+      <div class="container">
+        <span class="eyebrow">OUR MANIFESTO</span>
+        <h2 class="display-title" style="font-size: clamp(2rem, 4.5vw, 4rem); margin-bottom: 2rem;">
+          WE BELIEVE AFRICA'S BIGGEST OPPORTUNITIES BEGIN WITH UNDERSTANDING ITS BIGGEST PROBLEMS.
+        </h2>
+        <div class="grid-2" style="margin-top: 3rem;">
+          <div>
+            <h3 class="h3-title" style="margin-bottom: 1rem;">OUR STORY</h3>
+            <p style="color: var(--text-secondary-dark); line-height: 1.7;">
+              THNK.CO was founded to eliminate the risk of building products in a vacuum. We bridge the gap between ground-level evidence and ambitious African founders.
+            </p>
+          </div>
+          <div>
+            <h3 class="h3-title" style="margin-bottom: 1rem;">OUR APPROACH</h3>
+            <p style="color: var(--text-secondary-dark); line-height: 1.7;">
+              We believe in evidence first, solutions second. We equip entrepreneurs like Tendai Moyo with validated research, clear impact parameters, and strategic product direction.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ticker Strip -->
+    <div class="ticker-strip">
+      <div class="ticker-track">
+        DESIGN • RESEARCH • TECHNOLOGY • AFRICA • IMPACT • BUILD • EVIDENCE • INNOVATION • RESEARCH • TECHNOLOGY • AFRICA • IMPACT • BUILD • 
+      </div>
+    </div>
+
+    <!-- 9. Community & Careers -->
+    <section class="section-padding" id="community">
+      <div class="container">
+        <span class="eyebrow">COMMUNITY & TALENT</span>
+        <h2 class="h1-title" style="margin-bottom: 2rem;">A COMMUNITY BUILDING WHAT AFRICA NEEDS NEXT.</h2>
+        <div class="grid-3" id="careers">
+          <div class="problem-card">
+            <span class="eyebrow">ROLE: OPEN</span>
+            <h3 class="card-title">Senior Product Researcher</h3>
+            <p class="card-summary">Harare, Zimbabwe / Hybrid — Lead qualitative field research and dataset verification.</p>
+            <a href="#contact" class="btn btn-secondary btn-sm">APPLY NOW →</a>
+          </div>
+          <div class="problem-card">
+            <span class="eyebrow">ROLE: OPEN</span>
+            <h3 class="card-title">Lead UI/UX Designer</h3>
+            <p class="card-summary">Nairobi, Kenya / Remote — Build editorial, high-performance product interfaces.</p>
+            <a href="#contact" class="btn btn-secondary btn-sm">APPLY NOW →</a>
+          </div>
+          <div class="problem-card">
+            <span class="eyebrow">COMMUNITY</span>
+            <h3 class="card-title">THNK Founder Workshops</h3>
+            <p class="card-summary">Monthly cohort sessions on evidence gathering, validation frameworks, and prototyping.</p>
+            <a href="#contact" class="btn btn-secondary btn-sm">JOIN COHORT →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Contact Section -->
+    <section class="section-padding thin-border-top" id="contact" style="background-color: #060606;">
+      <div class="container grid-2">
+        <div>
+          <span class="eyebrow">GET IN TOUCH</span>
+          <h2 class="h1-title" style="margin-bottom: 1.5rem;">LET'S BUILD SOMETHING MEANINGFUL.</h2>
+          <p style="color: var(--text-secondary-dark); line-height: 1.6; margin-bottom: 2rem;">
+            Whether you are a founder looking to validate a problem, a partner with research datasets, or a studio client, we would love to connect.
+          </p>
+          <div style="color: #ffffff; font-size: 0.9rem; display: flex; flex-direction: column; gap: 0.5rem;">
+            <div>📍 Harare • Nairobi • Lagos</div>
+            <div>✉️ connect@thnk.co</div>
+          </div>
+        </div>
+
+        <form class="problem-card" id="contactForm" style="border: 1px solid var(--border-dark-strong);">
+          <div class="form-group">
+            <label class="form-label" for="cName">YOUR NAME</label>
+            <input type="text" id="cName" class="form-input" placeholder="Tendai Moyo" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cEmail">EMAIL ADDRESS</label>
+            <input type="email" id="cEmail" class="form-input" placeholder="tendai@venture.co" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cReason">REASON FOR CONTACTING</label>
+            <select id="cReason" class="form-select">
+              <option value="validate">Validate a Problem Bank Entry</option>
+              <option value="project">Start a Product Studio Project</option>
+              <option value="partner">Research Partnership</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cMsg">MESSAGE</label>
+            <textarea id="cMsg" class="form-textarea" rows="4" placeholder="Tell us about your venture or inquiry..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">SEND MESSAGE →</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 11. Final Bottom Hero CTA -->
+    <section class="section-padding" style="background-color: #000000; text-align: center; border-top: 1px solid var(--border-dark);">
+      <div class="container">
+        <span class="eyebrow" style="justify-content: center;">TAKE ACTION</span>
+        <h2 class="h1-title" style="margin-bottom: 1.5rem;">HAVE A PROBLEM WORTH EXPLORING?</h2>
+        <p style="color: var(--text-secondary-dark); margin-bottom: 2.5rem; max-width: 500px; margin-left: auto; margin-right: auto;">
+          Let's turn ground evidence into transformational digital products.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
+          <a href="#problemBank" class="btn btn-primary">EXPLORE THE PROBLEM BANK</a>
+          <a href="#contact" class="btn btn-secondary">START A PROJECT</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="brand-logo">THNK.CO <span></span></a>
+          <p>
+            African Innovation & Product Platform. Evidence-led problem bank for founders, researchers, and technology builders.
+          </p>
+        </div>
+        <div>
+          <h4 class="footer-col-title">PLATFORM</h4>
+          <ul class="footer-links">
+            <li><a href="#problemBank">African Problem Bank</a></li>
+            <li><a href="#work">Case Studies</a></li>
+            <li><a href="#services">Product Services</a></li>
+            <li><a href="#about">Our Story</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">COMMUNITY</h4>
+          <ul class="footer-links">
+            <li><a href="#community">Events & Talks</a></li>
+            <li><a href="#careers">Open Careers</a></li>
+            <li><a href="#contact">Suggest Problem</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">STAY CONNECTED</h4>
+          <p style="font-size: 0.85rem; color: var(--text-secondary-dark);">
+            Stay close to what Africa is building.
+          </p>
+          <form class="footer-newsletter-form" onsubmit="event.preventDefault(); showToast('Subscribed to THNK Updates.');">
+            <input type="email" placeholder="email@domain.com" required>
+            <button type="submit">JOIN</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 THNK.CO. Based on THNK UX → UI Design Handover v3.0. All Rights Reserved.</div>
+        <div>Harare • Nairobi • Lagos • Johannesburg</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODALS -->
+
+  <!-- 1. Problem Detail Modal -->
+  <div class="modal-overlay" id="problemDetailModal">
+    <div class="modal-container">
+      <button class="modal-close-btn" onclick="closeModal('problemDetailModal')">✕</button>
+      <div id="problemDetailContent">
+        <!-- Dynamically injected via script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Saved Problems Modal -->
+  <div class="modal-overlay" id="savedModal">
+    <div class="modal-container">
+      <button class="modal-close-btn" onclick="closeModal('savedModal')">✕</button>
+      <div id="savedModalBody">
+        <!-- Dynamically injected via script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Validation Workspace Modal -->
+  <div class="modal-overlay" id="validationWorkspaceModal">
+    <div class="modal-container">
+      <button class="modal-close-btn" onclick="closeModal('validationWorkspaceModal')">✕</button>
+      <div id="validationWorkspaceContent">
+        <!-- Dynamically injected via script.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Suggest Problem Modal -->
+  <div class="modal-overlay" id="suggestModal">
+    <div class="modal-container">
+      <button class="modal-close-btn" onclick="closeModal('suggestModal')">✕</button>
+      <h2 class="h2-title" style="margin-bottom: 1rem;">SUGGEST / SUBMIT A PROBLEM</h2>
+      <p class="text-muted" style="margin-bottom: 2rem;">
+        Submissions are reviewed by the THNK Research Lab before being verified and published to the African Problem Bank.
+      </p>
+
+      <form id="suggestForm">
+        <div class="form-group">
+          <label class="form-label">PROBLEM TITLE</label>
+          <input type="text" class="form-input" placeholder="e.g. Inconsistent cold chain storage in rural clinics" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">CATEGORY</label>
+          <select class="form-select">
+            <option>Agriculture</option>
+            <option>Health</option>
+            <option>Fintech</option>
+            <option>Energy</option>
+            <option>Water</option>
+            <option>Education</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">LOCATION (COUNTRY / CITY)</label>
+          <input type="text" class="form-input" placeholder="e.g. Zimbabwe / Chinhoyi" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">EVIDENCE & CONTEXT</label>
+          <textarea class="form-textarea" rows="4" placeholder="Describe the problem and any evidence or observations you have collected..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">SUBMIT PROBLEM FOR REVIEW →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
